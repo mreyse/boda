@@ -113,34 +113,47 @@ const ref=p=>({id:p.split('/')[1],get:async()=>lee(p),set:d=>api('set',p,d),upda
 const DB={doc:ref,collection:c=>({doc:id=>ref(c+'/'+(id||nid())),onSnapshot:cb=>oye(()=>cb({docs:Object.keys(ESTADO[c]||{}).map(id=>lee(c+'/'+id)),metadata:{fromCache:false}}))})};
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
-invitacion:['Invitación',`Hola, {familia}:
+invitacion:['Invitación',`¡Hola, {familia}! 💕
 
-Con mucha alegría los invitamos a la boda de {novios}, el {fecha} a las {hora}, en {lugar}.
+Con muchísima alegría y cariño queremos invitarlos a la boda de {novios} 💍
 
-Reservamos {invitados} para ustedes. ¿Nos acompañan?
+📅 {fecha}
+⏰ {hora}
+📍 {lugar}
 
-Confirmen aquí:
+Reservamos {invitados} especialmente para ustedes. ¿Nos acompañan? 🥂
+
+Aquí está su invitación para confirmar 💌
 {link}
 
-Por favor confirmen antes del {limite}.`],
-recordatorio:['Recordatorio',`Hola, {familia}:
+Por favor confirmen antes del {limite} 🙏
 
-Aún no tenemos su confirmación para la boda de {novios}, el {fecha}. Tienen {invitados} reservados.
+¡Nos hará muy felices celebrar juntos! ✨`],
+recordatorio:['Recordatorio',`¡Hola, {familia}! 😊
 
-Confirmen aquí:
+Nos encantaría contar con ustedes en la boda de {novios} 💕
+
+📅 {fecha}
+
+Tenemos {invitados} para ustedes. ¿Nos ayudan a confirmar? 💌
 {link}
 
-La fecha límite es el {limite}. ¡Gracias!`],
-ubicacion:['Ubicación',`Hola, {familia}:
+Pueden responder hasta el {limite} 🙏
 
-Les compartimos cómo llegar a la boda de {novios}, el {fecha} a las {hora}.
+¡Muchas gracias, les mandamos un abrazo! 🤗`],
+ubicacion:['Ubicación',`¡Hola, {familia}! 🥳
 
-{lugar}
+¡Qué alegría que nos acompañen en la boda de {novios}! Aquí les dejamos cómo llegar 🚗
+
+📅 {fecha}
+⏰ {hora}
+📍 {lugar}
 {direccion}
+
 {ubicacion}
 
-¡Los esperamos!`],
-aviso:['Aviso',`Hola, {familia}:
+¡Los esperamos con mucho cariño! 💕`],
+aviso:['Aviso',`¡Hola, {familia}! 💕
 
 Tenemos un aviso sobre la boda de {novios}:
 
@@ -163,7 +176,8 @@ const day=(s,o)=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(s||'');return m?new Date(+m
 const hour=s=>{const m=/^(\d+):(\d+)/.exec(s||'');if(!m)return'';const h=+m[1];return`${h%12||12}:${m[2]} ${h<12?'a.m.':'p.m.'}`};
 const plz=n=>n+(n===1?' lugar':' lugares'),per=n=>n+(n===1?' persona':' personas');
 const newCode=()=>{const a='ABCDEFGHJKMNPQRTUVWXY',n='2346789',r=s=>s[Math.floor(Math.random()*s.length)];let c;do c=r(a)+r(n)+r(a)+r(n);while(fams.some(f=>f.clave===c)||used.has(c));used.add(c);return c};const used=new Set();
-const wa=(t,m)=>'https:/'+'/wa.me/'+t+'?text='+encodeURIComponent(m);
+// api.whatsapp.com y no wa.me: en computadora wa.me convierte los emojis en símbolos raros.
+const wa=(t,m)=>'https:/'+'/api.whatsapp.com/send?phone='+t+'&text='+encodeURIComponent(m);
 const vals=f=>({familia:f.nombre,invitados:plz(f.lugares),novios:ev.novios,fecha:day(ev.fecha),hora:hour(ev.hora),lugar:ev.lugar,direccion:ev.direccion,ubicacion:ev.mapa,limite:day(ev.limite,{day:'numeric',month:'long'}),
 link:URL_APP+'?i='+(f.id||'ejemplo')});
 const text=k=>drafts[k]??ev.textos?.[k]??T[k][1];
@@ -269,9 +283,9 @@ corre(s.li,x>s.d/2&&s.d?s.d:x<-s.i/2?-s.i:0,1)};
 $('list').addEventListener('pointerup',suelta);$('list').addEventListener('pointercancel',suelta);
 $('list').addEventListener('click',e=>{const enCuerpo=e.target.closest('.cu');if(e.isTrusted&&enCuerpo&&(Date.now()-fin<300||abierta)){e.preventDefault();e.stopPropagation();if(Date.now()-fin>=300)cierra()}else if(!enCuerpo)setTimeout(cierra,250)},true);
 
-const SAL='Hola, {familia}:\n\n';
+const SAL='¡Hola, {familia}! 💕\n\n',SAL0='Hola, {familia}:\n\n';
 const cola2=()=>{const t0=+(ev.textos?.avisoFecha||0);pinL('queue',fams.filter(f=>f.estado!=='no').map(f=>`<li class="fam" data-id="${esc(f.id)}"><div class="cab"><span style="flex:1"><b>${esc(f.nombre)}</b>${f.enviados?.aviso>t0?'<br><span class="hint">Enviado</span>':''}</span>${f.enviados?.aviso>t0?boton(f,'aviso','lnk','Otra vez'):boton(f,'aviso')}</div></li>`).join('')||'<li style="padding:16px 0">No hay familias a quienes avisar.</li>')};
-$('avisar').onclick=()=>{const a=ev.textos?.aviso||'';$('m-txt').value=a.startsWith(SAL)?a.slice(SAL.length):'';$('m-ok').hidden=!!$('m-txt').value;$('queue').hidden=!$('m-txt').value;cola2();$('dmsg').showModal()};
+$('avisar').onclick=()=>{const a=ev.textos?.aviso||'';$('m-txt').value=a.startsWith(SAL)?a.slice(SAL.length):a.startsWith(SAL0)?a.slice(SAL0.length):'';$('m-ok').hidden=!!$('m-txt').value;$('queue').hidden=!$('m-txt').value;cola2();$('dmsg').showModal()};
 $('m-txt').oninput=()=>{$('m-ok').hidden=false;$('queue').hidden=true};
 $('m-ok').onclick=async e=>{const m=$('m-txt').value.trim();if(!m)return $('m-txt').focus();const t={aviso:SAL+m,avisoFecha:String(Date.now())},b=e.target;b.disabled=true;if(await evw({textos:t})){ev={...ev,textos:{...ev.textos,...t}};cola2();b.hidden=true;$('queue').hidden=false}b.disabled=false};
 
