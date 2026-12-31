@@ -2,67 +2,77 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#6b1428"><title>Control de boda</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Albert+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--ink:#2b171c;--soft:#6e575d;--line:#e9dfe1;--tint:#f8f3f4;--b:#6b1428;--b2:#540e1e;--bt:#f5e6e9;accent-color:var(--b)}
+:root{color-scheme:light;--ink:#2b171c;--soft:#6e575d;--line:#e9dfe1;--tint:#f8f3f4;--b:#6b1428;--b2:#540e1e;--bt:#f5e6e9;--oro:#e8c999;accent-color:var(--b)}
 [hidden]{display:none!important}*{box-sizing:border-box;min-width:0}::selection{background:var(--b);color:#fff}
 body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 "Albert Sans",system-ui,sans-serif;caret-color:var(--b);font-variant-numeric:tabular-nums}
 h1,h2,h3,p,ul{margin:0;padding:0}h1{font-size:26px;font-weight:600;line-height:1.2;letter-spacing:-.015em;overflow-wrap:anywhere}h2{font-size:22px;font-weight:600;line-height:1.25}h3{font-size:18px;font-weight:600}
-.marco{max-width:760px;margin:auto;padding:0 20px}
-header{border-bottom:1px solid var(--line);padding-top:26px}header p,.hint,label small{color:var(--soft);font-size:16px;font-weight:400}
-nav{display:flex;gap:28px;margin-top:16px}nav a{padding:12px 0;min-height:48px;color:var(--soft);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}nav a:hover{color:var(--b)}nav a[aria-current]{color:var(--b);border-color:var(--b)}
-main{padding-top:32px!important;padding-bottom:120px!important}section,.stk{display:grid;gap:20px}
+.marco{max-width:1000px;margin:auto;padding:0 24px}.ser,#tit,#tit0{font-family:"Gilda Display",Georgia,serif;font-weight:400;letter-spacing:0}
+.hint,label small{color:var(--soft);font-size:16px;font-weight:400}
+header{position:relative;background:var(--b);color:#fff;overflow:hidden;isolation:isolate;padding-top:38px}header>svg{position:absolute;right:0;top:0;height:100%;width:min(620px,70%);z-index:-1}#tit{font-size:clamp(38px,6vw,58px);line-height:1.1;text-wrap:balance}#sub{color:#f3dfe3;font-size:18px;margin-top:8px}#sub b{color:var(--oro);font-weight:600}
+nav{display:flex;gap:8px;margin-top:28px}nav a{display:flex;align-items:center;gap:10px;padding:12px 20px;min-height:52px;color:#f3dfe3;text-decoration:none;font-weight:600;border-radius:14px 14px 0 0}nav a:hover{background:#7d2036}nav a[aria-current]{background:#fff;color:var(--b)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.panel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 52px;align-items:center}.ani{position:relative;width:230px}.ani svg{display:block;width:100%}.ani div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--soft);font-size:16px}.ani .ser{font-size:68px;line-height:1;color:var(--b)}
+.cif{display:grid}.cif div{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cif div:last-child{border:0}.cif i{width:14px;height:14px;border-radius:50%;flex:none}.cif b{margin-left:auto;font-size:24px;font-weight:600}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}.box{background:var(--tint);border-radius:18px;padding:24px;display:grid;gap:14px}
+.paso{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px 16px;min-height:56px;color:var(--ink);text-decoration:none;font-weight:500}.paso:hover{color:var(--b);background:var(--bt)}.paso svg{color:var(--b);margin-left:auto}
+.lin{display:flex;gap:14px;align-items:center}.lin b{display:block;overflow-wrap:anywhere;line-height:1.3}.av{width:48px;height:48px;border-radius:50%;background:#f4e8d3;color:#6a4a12;display:grid;place-items:center;font-weight:600;font-size:16px;flex:none!important}.si .av{background:var(--b);color:#fff}.no .av{background:#ebe4e5;color:var(--soft)}
+.hola{background:var(--tint);border-radius:18px;padding:40px 36px;display:grid;gap:16px;justify-items:start}.hola .ser{font-size:34px;line-height:1.15}.hola p{max-width:52ch}
+main{padding-top:36px!important;padding-bottom:120px!important}section,.stk{display:grid;gap:20px}
 button,.btn{font:600 17px "Albert Sans",system-ui,sans-serif;min-height:48px;padding:10px 18px;border-radius:10px;border:0;background:var(--bt);color:var(--b);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:background .18s}
 button:hover,.btn:hover{background:#edd6db}.pri{background:var(--b);color:#fff}.pri:hover{background:var(--b2)}button:disabled{opacity:.5;cursor:default}
 .lnk{background:none;padding:10px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.lnk:hover{background:none;color:var(--b2);text-decoration-thickness:2px}
 :focus-visible{outline:3px solid #b8455f;outline-offset:3px;border-radius:6px}
 input,select,textarea{font:18px/1.4 "Albert Sans",system-ui,sans-serif;width:100%;min-height:54px;padding:12px 14px;border:1px solid #a78f95;border-radius:10px;background:#fff;color:var(--ink)}
 input[type=checkbox]{width:22px;min-height:22px;height:22px;margin:0}::placeholder{color:#7a656b;opacity:1}textarea{min-height:220px;resize:vertical}
-input[type=file]{border:0;padding:4px 0}::file-selector-button{font:600 17px "Albert Sans",sans-serif;border:0;border-radius:10px;background:var(--bt);color:var(--b);padding:11px 16px;margin-right:12px;cursor:pointer}
+input[type=file]{background:none;border:0;padding:4px 0}::file-selector-button{font:600 17px "Albert Sans",sans-serif;border:0;border-radius:10px;background:var(--bt);color:var(--b);padding:11px 16px;margin-right:12px;cursor:pointer}
 label{display:grid;gap:7px;font-weight:600;align-content:start}.ck{display:flex;align-items:center;gap:10px;font-weight:400;min-height:44px}
 .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .err{color:#a3230f;font-weight:600}.aviso{background:var(--tint);border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}.aviso p{flex:1 1 260px}
 .res{font-size:22px;line-height:1.4;max-width:34ch;text-wrap:balance}.res b{color:var(--b)}
-.chips{display:flex;flex-wrap:wrap;gap:4px 22px}.chips button{background:none;color:var(--soft);padding:8px 0;font-weight:500;border-radius:0;border-bottom:2px solid transparent;min-height:46px}.chips button:hover{color:var(--b)}.chips [aria-pressed=true]{color:var(--b);font-weight:600;border-color:var(--b)}
-.lista{list-style:none;border-top:1px solid var(--line)}.fam{border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:4px 22px}.chips button{background:none;color:var(--soft);padding:8px 0;font-weight:500;border-radius:0;border-bottom:2px solid transparent;min-height:46px}.chips button:hover{color:var(--b)}.chips [aria-pressed=true]{color:var(--b);font-weight:600;border-color:var(--b)}.crece{flex:1 1 200px}
+.lista{list-style:none;display:grid;gap:12px}.fam{border:1px solid var(--line);border-radius:16px;padding:6px 18px}#queue{gap:0}#queue .fam{border-width:0 0 1px;border-radius:0;padding:0}
 .cab{display:flex;align-items:center;gap:14px;padding:8px 0}.abre{flex:1;justify-content:flex-start;text-align:left;background:none;color:var(--ink);padding:10px 0;gap:12px;font-weight:400}.abre:hover{background:none}.abre:hover b{color:var(--b)}
 .abre svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--b);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.abre[aria-expanded=true] svg{transform:rotate(90deg)}.abre span{flex:1}.abre b{display:block;font-size:19px;font-weight:600;overflow-wrap:anywhere;line-height:1.3}
 .cab>.btn,.cab>button:last-child:not(.abre){flex:none}
-.det{padding:6px 0 28px 30px;display:grid;gap:22px}.det>div{display:grid;gap:10px}.det>.row{display:flex}.det>.row>*{flex:none}.det ul{list-style:none;display:grid;gap:10px}.det li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.det li>span{flex:1 1 170px;overflow-wrap:anywhere}.det small{display:block;color:var(--soft);font-size:16px}
+.det{padding:14px 0 24px 92px;display:grid;gap:22px}.det>div{display:grid;gap:10px}.det>.row{display:flex}.det>.row>*{flex:none}.det ul{list-style:none;display:grid;gap:10px}.det li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.det li>span{flex:1 1 170px;overflow-wrap:anywhere}.det small{display:block;color:var(--soft);font-size:16px}
 .seg{display:inline-flex;gap:3px;background:var(--tint);border-radius:11px;padding:3px;justify-self:start;max-width:100%}.seg button{background:none;color:var(--soft);font-weight:500;padding:8px 14px;min-height:44px;border-radius:9px;font-size:16px}.seg button:hover{color:var(--b)}.seg [aria-pressed=true]{background:var(--b);color:#fff;font-weight:600}.seg [aria-pressed=true]:hover{color:#fff}
 .mas{display:flex;align-items:center;gap:14px}.mas button{width:48px;padding:0;font-size:24px}
-fieldset{border:0;margin:0;padding:0 0 32px;display:grid;gap:18px;border-bottom:1px solid var(--line)}legend{font-size:22px;font-weight:600;padding:0 0 14px}
+fieldset{border:0;margin:0;background:var(--tint);border-radius:18px;padding:24px;display:grid;gap:18px;align-content:start}legend{float:left;width:100%;font-size:26px;font-family:"Gilda Display",Georgia,serif;padding:0}
 details>summary{cursor:pointer;font-weight:600;color:var(--b);min-height:48px;display:flex;align-items:center;gap:10px;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"";width:9px;height:9px;border:solid var(--b);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 5px}details[open]>summary::before{transform:rotate(45deg)}details>.stk{padding-top:14px}
-#fotov{width:100%;max-width:360px;height:200px;object-fit:cover;border-radius:12px}.bub{background:var(--tint);border-radius:12px;padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
+#fotov{width:100%;max-width:360px;height:200px;object-fit:cover;border-radius:12px}.tel{background:#efe7e2;border-radius:18px;padding:22px 18px}.bub{background:#dcf8d6;color:#15241a;border-radius:16px 4px 16px 16px;margin-left:6%;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
 .guar{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);padding:12px 0 max(12px,env(safe-area-inset-bottom));z-index:3}.guar .marco{display:flex;align-items:center;justify-content:space-between;gap:16px}
 dialog{border:0;border-radius:16px;background:#fff;color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:92vh;padding:26px;overflow:auto}dialog::backdrop{background:#2b0a13a6}dialog form,.dl{display:grid;gap:18px}dialog textarea{min-height:140px}.end{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}.end .lnk{margin-right:auto}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:12px 20px;display:flex;gap:16px;align-items:center;width:max-content;max-width:calc(100vw - 24px);z-index:9}.sucio #toast{bottom:100px}#toast button{background:none;color:#fff;text-decoration:underline;padding:0;min-height:36px}
-#gate{position:fixed;inset:0;background:var(--b);color:#fff;display:grid;place-content:center;gap:28px;padding:24px;text-align:center;z-index:5}#gate h1{font-size:36px}
+#gate>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}#gate{position:fixed;isolation:isolate;inset:0;background:var(--b);color:#fff;display:grid;place-content:center;gap:28px;padding:24px;text-align:center;z-index:5}#gate h1{font-size:clamp(44px,8vw,64px)}
 #login{background:#fff;color:var(--ink);border-radius:16px;padding:26px;width:min(380px,calc(100vw - 40px));display:grid;gap:14px;text-align:left}#login:not([hidden])+p{display:none}
 .in #gate,body:not(.in) main,body:not(.in) header{display:none}
-@media(max-width:560px){.cab{flex-wrap:wrap;gap:0 14px;padding:8px 0 14px}.abre{flex:1 1 100%}.cab>.btn,.cab>button:last-child:not(.abre){margin-left:30px;flex:1}.det{padding-left:0}.seg{display:flex;justify-self:stretch}.det li .seg{flex:none}.det>div>.seg button{flex:1;padding:8px 4px}.f2{grid-template-columns:minmax(0,1fr)}.arriba .pri{width:100%}}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.marco{padding:0 18px}header{padding:30px 0 28px;overflow:visible}header>svg{overflow:hidden;opacity:.7}nav{position:fixed;inset:auto 0 0 0;margin:0;background:var(--b);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 8px max(8px,env(safe-area-inset-bottom));z-index:4}.lg{display:none}nav a{flex-direction:column;justify-content:center;gap:3px;font-size:15px;padding:6px 2px;border-radius:12px}main{padding-bottom:150px!important}.guar{bottom:calc(74px + env(safe-area-inset-bottom))!important;padding:10px 0!important}#toast{bottom:96px!important}.sucio #toast{bottom:166px!important}}
+@media(max-width:560px){.panel{grid-template-columns:minmax(0,1fr)}.ani{margin:auto}.hola{padding:30px 22px}.fam{padding:6px 14px}.cab{flex-wrap:wrap;gap:0 14px;padding:8px 0 14px}.abre{flex:1 1 100%}.cab>.btn,.cab>button:last-child:not(.abre){margin-left:0;flex:1}.det{padding-left:0}.seg{display:flex;justify-self:stretch}.det li .seg{flex:none}.det>div>.seg button{flex:1;padding:8px 4px}.f2{grid-template-columns:minmax(0,1fr)}.arriba .pri{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="gate"><h1 id="tit0">Nuestra boda</h1><form id="login" hidden><label for="l-c">Contraseña<input id="l-c" type="password" autocomplete="current-password"></label><label class="ck"><input type="checkbox" id="l-v">Mostrar la contraseña</label><p class="err" id="l-e" role="alert" hidden></p><button class="pri">Entrar</button></form><p>Abriendo…</p></div>
-<header><div class="marco"><h1 id="tit">Nuestra boda</h1><p id="sub"></p><nav aria-label="Secciones"><a href="#invitados">Invitados</a><a href="#evento">Datos de la boda</a></nav></div></header>
+<svg hidden><symbol id="i-inicio" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-4 3-6 6.500-6s5.900 2 6.500 6M16 4.800a3.500 3.500 0 010 6.400M18 14.500c2 .8 3.200 2.700 3.500 5.500"/></symbol><symbol id="i-fecha" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.500h16M8 3v4M16 3v4"/></symbol><symbol id="i-ir" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol></svg>
+<header id="cabeza"><div class="marco"><h1 id="tit">Nuestra boda</h1><p id="sub"></p><nav aria-label="Secciones"><a href="#inicio"><svg class="i"><use href="#i-inicio"/></svg>Inicio</a><a href="#invitados"><svg class="i"><use href="#i-gente"/></svg>Invitados</a><a href="#evento"><svg class="i"><use href="#i-fecha"/></svg><span>Datos<span class="lg"> de la boda</span></span></a></nav></div></header>
 <main class="marco">
 <p id="stat" class="aviso" role="status" hidden style="margin-bottom:20px"></p>
-<section id="s-invitados">
+<section id="s-inicio" style="gap:34px"><div id="tot"></div><div class="duo" id="abajo"><div class="box"><h2 class="ser">Lo que sigue</h2><div class="stk" id="pasos" style="gap:10px"></div></div><div class="box"><h2 class="ser">Últimas respuestas</h2><div class="stk" id="ult"></div></div></div></section>
+<section id="s-invitados" hidden>
 <div id="falta" class="aviso" hidden><p></p><a class="btn" href="#evento">Completar datos</a></div>
-<p class="res" id="res" hidden></p><p id="platos" class="hint" hidden></p>
-<div class="row arriba"><button class="pri" id="add">Agregar familia</button><button class="lnk" id="paste">Pegar lista de Excel</button><button class="lnk" id="avisar">Avisar algo a todos</button></div>
+<p class="res" id="res" hidden></p><div class="row arriba"><button class="pri" id="add">Agregar familia</button><button class="lnk" id="paste">Pegar lista de Excel</button><button class="lnk" id="avisar">Avisar algo a todos</button></div>
 <div id="full" class="stk" hidden style="gap:12px"><input id="q" type="search" placeholder="Buscar por nombre" aria-label="Buscar por nombre"><div class="chips" id="chips"></div><ul class="lista" id="list"></ul><p class="hint">Al tocar un botón de enviar se abre WhatsApp con el mensaje escrito. Tú solo presionas enviar.</p></div>
 </section>
-<section id="s-evento" hidden><form id="ev" class="stk" style="gap:32px">
+<section id="s-evento" hidden><form id="ev" class="stk" style="gap:22px"><div class="duo"><div class="stk" style="gap:22px">
 <fieldset><legend>Los novios</legend><label for="e-novios">Nombres<input id="e-novios" placeholder="Ana y Luis"></label></fieldset>
 <fieldset><legend>Cuándo</legend><div class="f2"><label for="e-fecha">Fecha<input id="e-fecha" type="date"></label><label for="e-hora">Hora<input id="e-hora" type="time"></label></div></fieldset>
 <fieldset><legend>Dónde</legend><label for="e-lugar">Nombre del lugar<input id="e-lugar" placeholder="Salón o jardín"></label><label for="e-dir">Dirección<input id="e-dir"></label><label for="e-mapa">Link de Google Maps<input id="e-mapa" type="url" placeholder="https://maps.app.goo.gl/…"><small>Busca el lugar en Google Maps, toca Compartir, copia el link y pégalo aquí.</small></label></fieldset>
-<fieldset><legend>Opcional</legend><label for="e-limite">Último día para confirmar<input id="e-limite" type="date"><small>Después de ese día ya no se puede contestar la invitación.</small></label>
+</div><fieldset><legend>Opcional</legend><label for="e-limite">Último día para confirmar<input id="e-limite" type="date"><small>Después de ese día ya no se puede contestar la invitación.</small></label>
 <label for="e-menu">Platillos a elegir<textarea id="e-menu" style="min-height:112px" placeholder="Pollo&#10;Vegetariano"></textarea><small>Escribe uno por línea.</small></label>
 <label for="e-wa">Tu WhatsApp<input id="e-wa" type="tel" placeholder="10 dígitos"><small>Para que te escriban si ya pasó el último día.</small></label>
-<img id="fotov" alt="Foto actual" hidden><label for="e-foto">Foto de la invitación<input id="e-foto" type="file" accept="image/*"></label><button type="button" class="lnk" id="fotox" hidden style="justify-self:start">Quitar foto</button></fieldset>
+<img id="fotov" alt="Foto actual" hidden><label for="e-foto">Foto de la invitación<input id="e-foto" type="file" accept="image/*"></label><button type="button" class="lnk" id="fotox" hidden style="justify-self:start">Quitar foto</button></fieldset></div>
 <div class="guar" id="guar" hidden><div class="marco"><p id="everr" class="err" role="alert"></p><button class="pri">Guardar cambios</button></div></div></form>
-<details><summary>Cambiar el texto de los mensajes</summary><div class="stk"><label for="kind">Mensaje<select id="kind"><option value="invitacion">Invitación</option><option value="recordatorio">Recordatorio</option><option value="ubicacion">Cómo llegar</option></select></label><label for="txt">Texto<textarea id="txt"></textarea><small>Lo que está entre { } se llena solo con los datos de cada familia. No lo borres.</small></label><div class="row"><button class="pri" id="savetxt">Guardar texto</button><button class="lnk" id="deftxt">Volver al texto original</button></div><h3 id="prevfor"></h3><div class="bub" id="prev"></div></div></details>
+<details><summary>Cambiar el texto de los mensajes</summary><div class="stk"><label for="kind">Mensaje<select id="kind"><option value="invitacion">Invitación</option><option value="recordatorio">Recordatorio</option><option value="ubicacion">Cómo llegar</option></select></label><label for="txt">Texto<textarea id="txt"></textarea><small>Lo que está entre { } se llena solo con los datos de cada familia. No lo borres.</small></label><div class="row"><button class="pri" id="savetxt">Guardar texto</button><button class="lnk" id="deftxt">Volver al texto original</button></div><h3 id="prevfor"></h3><div class="tel"><div class="bub" id="prev"></div></div></div></details>
 </section></main>
 <dialog id="dfam" aria-labelledby="dft"><form id="ffam"><h2 id="dft">Agregar familia</h2><label for="f-nombre">Nombre<input id="f-nombre" required maxlength="80" placeholder="Familia López"></label>
 <label for="f-tel">WhatsApp<input id="f-tel" type="tel" placeholder="10 dígitos"></label><label for="f-n">¿Cuántos lugares les reservas?<input id="f-n" type="number" min="1" max="99" required value="2"></label>
@@ -149,21 +159,34 @@ const when=t=>new Date(t).toLocaleDateString('es-MX',{day:'numeric',month:'short
 const draw=()=>{head();list();msgs();if($('dmsg').open)cola2()};
 const fa=n=>n+(n===1?' familia':' familias');
 const abiertas=new Set();
+const ini=n=>esc(n.replace(/^(familia|fam\.?|los|las)\s+/i,'').split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase());
+const rama=(x,y,r,e,c)=>{let h='';for(let i=0;i<9;i++){const k=36+i*46,s=i%2?1:-1,l=92-i*6;h+=`<path d="M0 ${-k}C${s*l*.3} ${-k-l*.55} ${s*l*.85} ${-k-l*.6} ${s*l} ${-k-l*.42}C${s*l*.8} ${-k+4} ${s*l*.35} ${-k+12} 0 ${-k}z" fill="${c[i%c.length]}"/>`}return`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M0 0V-450" stroke="${c[0]}" stroke-width="3"/>${h}</g>`};
+const hojas=(b,r)=>`<svg viewBox="${b}" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${r}</svg>`;
+$('cabeza').insertAdjacentHTML('afterbegin',hojas('0 0 620 260',rama(600,330,-34,.8,['#8a2f46','#7d2339'])+rama(430,350,-6,.7,['#7d2339','#75192f'])+rama(560,-60,214,.55,['#8a2f46','#7d2339'])));
+$('gate').insertAdjacentHTML('afterbegin',hojas('0 0 800 900',rama(120,960,14,1.05,['#852a41','#7a1f36'])+rama(690,970,-16,1.1,['#852a41','#7a1f36'])+rama(230,990,-24,.8,['#9a4156','#8c3349'])+rama(570,1000,26,.8,['#9a4156','#8c3349'])+rama(270,-70,196,.8,['#852a41','#8c3349'])+rama(560,-80,164,.85,['#9a4156','#852a41'])).replace('xMaxYMid','xMidYMid'));
 
 const grupo=f=>{const g=(f.detalle?.gente||[]).slice(0,f.asisten),a=g.filter(p=>p.tipo==='adulto').length,n=g.filter(p=>p.tipo==='nino').length;return[a,n,Math.max(0,f.asisten-a-n)]};
 const junta=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
 const nombres=g=>g.map((p,i)=>{const x=[p.tipo==='nino'?'niño':p.tipo,p.menu].filter(Boolean).join(', ');return(p.nombre||'Persona '+(i+1))+(x?` (${x})`:'')}).join('; ');
 
 const head=()=>{$('tit').textContent=$('tit0').textContent=ev.novios||'Nuestra boda';
-let sub=day(ev.fecha);const m=/^(\d+)-(\d+)-(\d+)$/.exec(ev.fecha||'');
-if(m){const n=new Date(),d=Math.round((Date.UTC(+m[1],m[2]-1,+m[3])-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);sub=sub[0].toUpperCase()+sub.slice(1)+(d>1?`. Faltan ${d} días.`:d===1?'. Es mañana.':d===0?'. ¡Es hoy!':'.')}
-$('sub').textContent=sub;
+let sub=esc(day(ev.fecha));const m=/^(\d+)-(\d+)-(\d+)$/.exec(ev.fecha||'');
+if(m){const n=new Date(),d=Math.round((Date.UTC(+m[1],m[2]-1,+m[3])-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);sub=sub[0].toUpperCase()+sub.slice(1)+(d>1?`. <b>Faltan ${d} días</b>`:d===1?'. Es mañana.':d===0?'. ¡Es hoy!':'.')}
+$('sub').innerHTML=sub;
 const F0=missing('invitacion').map(x=>({novios:'los nombres de los novios',fecha:'la fecha',hora:'la hora',lugar:'el lugar'})[x]||x);
 $('falta').hidden=!evReady||!F0.length;$('falta').firstChild.textContent='Para poder invitar falta: '+junta(F0)+'.';
-const S=fams.filter(f=>f.estado==='si'),si=S.reduce((t,f)=>t+f.asisten,0),pe=fams.filter(f=>f.estado==='pendiente').length,[a,n,s]=S.reduce((t,f)=>grupo(f).map((x,k)=>x+t[k]),[0,0,0]);
+const S=fams.filter(f=>f.estado==='si'),si=S.reduce((t,f)=>t+f.asisten,0),L=e=>fams.filter(f=>f.estado===e).reduce((t,f)=>t+f.lugares,0),pe=L('pendiente'),no=L('no'),[a,n,s]=S.reduce((t,f)=>grupo(f).map((x,k)=>x+t[k]),[0,0,0]);
+$('res').hidden=!ready||!!fams.length;$('res').textContent='Agrega a tu primera familia para empezar.';
 const ed=junta([a&&a+(a===1?' adulto':' adultos'),n&&n+(n===1?' niño':' niños'),s&&(a||n?s+' sin marcar':'')].filter(Boolean));
-$('res').hidden=!ready;$('res').innerHTML=!fams.length?'Agrega a tu primera familia para empezar.':`<b>${si===1?'Va 1 persona':si?`Van ${si} personas`:'Nadie ha confirmado todavía'}</b>${ed?': '+ed:''}. ${pe?`${pe===1?'Falta':'Faltan'} ${fa(pe)} por contestar.`:'Todas las familias ya contestaron.'}`;
-const pl={};S.forEach(f=>(f.detalle?.gente||[]).slice(0,f.asisten).forEach(p=>{if(p.menu)pl[p.menu]=(pl[p.menu]||0)+1}));const pk=Object.keys(pl);$('platos').hidden=!pk.length;$('platos').textContent='Platillos: '+pk.map(k=>pl[k]+' '+k).join(', ')+'.';
+const pl={};S.forEach(f=>(f.detalle?.gente||[]).slice(0,f.asisten).forEach(p=>{if(p.menu)pl[p.menu]=(pl[p.menu]||0)+1}));const pk=Object.keys(pl);
+const C=2*Math.PI*84,T0=si+pe+no||1,A=C*si/T0,B=C*pe/T0,arco=(c,l,o)=>l?`<circle cx="100" cy="100" r="84" stroke="${c}" stroke-dasharray="${l} ${C}" stroke-dashoffset="${-o}"/>`:'';
+$('tot').innerHTML=!ready?'<p class="hint">Cargando tu lista…</p>':!fams.length?'<div class="hola"><h2 class="ser">Empieza por tu lista de invitados</h2><p>Agrega a cada familia con su WhatsApp y los lugares que le reservas. Después les mandas su invitación con un botón y aquí verás quién va.</p><button class="pri" data-add>Agregar familia</button></div>'
+:`<div class="panel"><div class="ani"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-width="16" transform="rotate(-90 100 100)"><circle cx="100" cy="100" r="84" stroke="#f1e8ea"/>${arco('#6b1428',A,0)+arco('#dcb475',B,A)+arco('#c9bcbf',C-A-B>.1?C-A-B:0,A+B)}</g></svg><div><span class="ser">${si}</span>${si===1?'confirmada':'confirmadas'}</div></div>
+<div class="cif">${[['#6b1428','Personas que van',si],['#dcb475','Lugares por confirmar',pe],['#c9bcbf','Lugares de quienes no van',no]].map(x=>`<div><i style="background:${x[0]}"></i>${x[1]}<b>${x[2]}</b></div>`).join('')}${ed||pk.length?`<div><p class="hint">${ed?`Van ${ed}.`:''}${pk.length?` Platillos: ${esc(pk.map(k=>pl[k]+' '+k).join(', '))}.`:''}</p></div>`:''}</div></div>`;
+const inv=fams.filter(f=>f.estado==='pendiente'&&f.tel&&!f.enviados?.invitacion).length,st=fams.filter(f=>f.estado!=='no'&&!f.tel).length,ub=S.filter(f=>f.tel&&!f.enviados?.ubicacion).length;
+const P=[F0.length&&['evento','Completar los datos de la boda','',missing('invitacion')[0]],!F0.length&&inv&&['invitados','Invitar a '+fa(inv),'pendiente'],st&&['invitados','Agregar el teléfono de '+fa(st),'todos'],evReady&&!ev.mapa&&['evento','Poner el link de Google Maps','','link de ubicación'],ev.mapa&&ub&&['invitados','Enviar la ubicación a '+fa(ub),'si'],evReady&&!FOTO&&['evento','Agregar una foto a la invitación','','foto']].filter(Boolean).slice(0,4);
+$('pasos').innerHTML=P.map(p=>`<a class="paso" href="#${p[0]}" data-go="${p[2]||''}" data-foco="${p[3]||''}">${esc(p[1])}<svg class="i"><use href="#i-ir"/></svg></a>`).join('')||'<p>Todo está al día.</p>';
+$('ult').innerHTML=fams.filter(f=>f.respondio).sort((x,y)=>y.respondio-x.respondio).slice(0,4).map(f=>`<div class="lin ${esc(f.estado)}"><span class="av" aria-hidden="true">${ini(f.nombre)}</span><div><b>${esc(f.nombre)}</b><span class="hint">${f.estado==='si'?`Van ${f.asisten} de ${f.lugares}`:f.estado==='no'?'No van':'Sin contestar'}, ${esc(when(f.respondio))}</span></div></div>`).join('')||'<p class="hint">Cuando una familia conteste su invitación, la verás aquí.</p>';
 $('avisar').hidden=!fams.length};
 
 const estado=f=>{const e=f.enviados||{};if(f.estado==='no')return'No van';if(f.estado==='si')return`${f.asisten===1?'Va 1':'Van '+f.asisten} de ${f.lugares}`+(e.ubicacion?'. Ya saben cómo llegar':'');
@@ -184,14 +207,14 @@ const list=()=>{$('full').hidden=!fams.length;$('q').hidden=fams.length<8&&!$('q
 $('chips').hidden=fams.length<3&&filt==='todos';$('chips').innerHTML=[['todos','Todas'],...Object.entries(ST)].map(([k,l])=>`<button id="c-${k}" data-f="${k}" aria-pressed="${filt===k}">${l} (${k==='todos'?fams.length:fams.filter(f=>f.estado===k).length})</button>`).join('');
 const n=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),q=n($('q').value.trim()),qd=q.replace(/\D/g,'');
 const L=fams.filter(f=>(filt==='todos'||f.estado===filt)&&(!q||n(f.nombre+' '+(f.nota||'')+' '+(f.personas||'')).includes(q)||(qd.length>2&&(f.tel||'').includes(qd))));
-pinL('list',L.map(f=>{const i=esc(f.id),o=abiertas.has(f.id);return`<li class="fam" data-id="${i}"><div class="cab"><button class="abre" id="o-${i}" data-o aria-expanded="${o}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg><span><b>${esc(f.nombre)}</b><span class="hint">${esc(estado(f))}</span></span></button>${sigue(f)}</div>${o?detalle(f):''}</li>`}).join('')||'<li style="padding:20px 0">No hay familias aquí.</li>')};
+pinL('list',L.map(f=>{const i=esc(f.id),o=abiertas.has(f.id);return`<li class="fam ${esc(f.estado)}" data-id="${i}"><div class="cab"><button class="abre" id="o-${i}" data-o aria-expanded="${o}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg><span class="av" aria-hidden="true">${ini(f.nombre)}</span><span><b>${esc(f.nombre)}</b><span class="hint">${esc(estado(f))}</span></span></button>${sigue(f)}</div>${o?detalle(f):''}</li>`}).join('')||'<li style="padding:20px 0">No hay familias aquí.</li>')};
 
 const msgs=()=>{if(document.activeElement!==$('txt'))$('txt').value=text(kind);const s=sample();$('prev').textContent=fill(kind,s,1);$('prevfor').textContent='Así le llega a '+s.nombre;
 $('savetxt').disabled=drafts[kind]===undefined||drafts[kind]===(ev.textos?.[kind]??T[kind][1])};
 
-let vista='invitados';const route=()=>{for(const k of['invitados','evento'])$('s-'+k).hidden=k!==vista;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+vista?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+let vista='inicio';const route=()=>{for(const k of['inicio','invitados','evento'])$('s-'+k).hidden=k!==vista;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+vista?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
 const ir=async v=>{if(v===vista)return;if(evDirty&&!await guarda())return;vista=v;route();scrollTo(0,0)};
-addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();ir(a.getAttribute('href').slice(1))}});
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();const g=a.dataset.go,c=a.dataset.foco;ir(a.getAttribute('href').slice(1)).then(()=>{if(g){filt=g;$('q').value='';list()}if(c)$(c==='foto'?'e-foto':CAMPO[c]||'e-novios').focus()})}else if(e.target.closest('[data-add]'))open()});
 addEventListener('beforeunload',e=>{if(evDirty)e.preventDefault()});
 
 const open=f=>{edit=f||null;$('dft').textContent=f?'Editar familia':'Agregar familia';$('f-nombre').value=f?.nombre||'';$('f-tel').value=f?.tel?(/^52\d{10}$/.test(f.tel)?showTel(f.tel):'+'+f.tel):'';$('f-n').value=f?.lugares||2;$('f-nota').value=f?.nota||'';$('fdel').hidden=!f;$('ferr').hidden=true;$('dfam').showModal();$(f&&!f.tel?'f-tel':'f-nombre').focus()};
